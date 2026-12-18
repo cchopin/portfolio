@@ -120,3 +120,33 @@ section { padding: 2.5rem 0; border-top: 1px solid var(--rule); }
     .intro { padding: 3rem 0 2.5rem; }
     .entry-head { flex-direction: column; gap: 0.1rem; }
 }
+
+/* Notes */
+.back { display: inline-block; margin: 2.5rem 0 0; font-size: 0.95rem; }
+.note { padding: 1.5rem 0 3rem; }
+.note h1 { font-size: 1.8rem; margin: 0.75rem 0 0.5rem; }
+.note .date { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0 0 2rem; }
+.note .lead { font-size: 1.08rem; }
+.note h2 {
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--text);
+    margin: 2.5rem 0 0.75rem;
+}
+.note ul, .note ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+.note li { margin: 0.3rem 0; }
+.note code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.12em 0.35em; border-radius: 3px; }
+.note pre {
+    background: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin: 0 0 1.25rem;
+}
+.note pre code { background: none; padding: 0; font-size: inherit; }

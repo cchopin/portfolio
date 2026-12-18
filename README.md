@@ -2,11 +2,13 @@
 
 Site personnel de Clémence Chopin, servi par GitHub Pages sur https://tely.info.
 
-Site statique sans dépendance ni étape de build : deux pages HTML et une feuille de style.
+Site statique sans dépendance ni étape de build : quelques pages HTML et une feuille de style.
 
 ```
 index.html      Présentation, domaines, sélection de projets, formation, contact
 projets.html    Liste des projets par domaine
+notes.html      Liste des notes
+notes/          Une page HTML par note
 css/site.css    Styles (thème clair et sombre selon le système)
 ```
 

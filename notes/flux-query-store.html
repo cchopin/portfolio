@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartographier les flux d'une instance SQL Server avec le seul Query Store · Clémence Chopin</title>
+    <meta name="description" content="Déduire les flux de données d'une instance SQL Server à partir des plans d'exécution historisés par le Query Store : méthode et limites.">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="../index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="../projets.html">Projets</a>
+            <a href="../notes.html" aria-current="page">Notes</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="note">
+        <a class="back" href="../notes.html">Toutes les notes</a>
+        <h1>Cartographier les flux d'une instance SQL Server avec le seul Query Store</h1>
+        <p class="date">Décembre 2026 · SQL Server</p>
+
+        <p class="lead">
+            Avant une migration, un audit ou un découpage d'instance, la même question revient :
+            quelles bases se parlent, quelles tables alimentent quelles autres, et à quelles heures.
+            La documentation répond rarement. Le Query Store, lui, contient déjà de quoi répondre.
+        </p>
+
+        <h2>Pourquoi le Query Store</h2>
+        <p>
+            Les moyens habituels de tracer les flux ont un coût : une session d'événements étendus
+            à déployer et à dimensionner, un agent à installer, ou une lecture du code applicatif
+            qui n'est jamais complète. Le Query Store est déjà là. Activé sur une base, il conserve
+            le texte des requêtes, leurs plans d'exécution et leurs statistiques par intervalle de
+            temps. Tout se lit dans des vues catalogue (<code>sys.query_store_query</code>,
+            <code>sys.query_store_plan</code>, <code>sys.query_store_runtime_stats</code>), sans
+            rien modifier sur l'instance.
+        </p>
+        <p>
+            L'extraction n'a donc besoin que de droits de lecture
+            (<code>VIEW SERVER STATE</code> et <code>VIEW DATABASE STATE</code>) et produit un
+            simple fichier JSON.
+        </p>
+
+        <h2>Déduire un flux à partir d'un plan</h2>
+        <p>
+            Un plan d'exécution nomme chaque table qu'il touche, avec sa base et son schéma, et
+            distingue les opérateurs de lecture des opérateurs d'écriture. Pour chaque requête
+            retenue, je prends le plan le plus utilisé et j'applique quatre règles :
+        </p>
+        <ul>
+            <li>une requête en lecture seule crée un flux de chaque table lue vers un nœud « Applications » ;</li>
+            <li>une requête d'écriture crée un flux de chaque table lue vers la table écrite ;</li>
+            <li>une écriture sans table source part du nœud « Applications » ;</li>
+            <li>une requête enregistrée dans la base A qui touche une table de la base B crée un flux entre bases.</li>
+        </ul>
+        <p>
+            Toutes les requêtes ne sont pas analysées. Pour chaque base, je retiens les plus
+            coûteuses selon trois classements (temps CPU, lignes, lectures logiques) et je regroupe
+            le reste dans un nœud « autres ». La carte reste lisible et l'extraction reste courte.
+        </p>
+
+        <h2>Donner une heure aux flux</h2>
+        <p>
+            Les statistiques du Query Store sont découpées en intervalles. En les ramenant à une
+            grille de 168 créneaux (jour de la semaine et heure), on obtient un volume moyen par
+            heure pour chaque flux. Le cumul d'un créneau est divisé par le nombre de fois où ce
+            créneau tombe dans la période extraite : sur dix jours, il y a deux lundis mais un seul
+            jeudi.
+        </p>
+        <p>
+            C'est ce qui fait apparaître les traitements de nuit, les pics de début de journée et
+            les fenêtres réellement calmes, utiles pour planifier une maintenance. À partir de
+            SQL Server 2017, les attentes de verrou sont disponibles de la même façon, ce qui
+            situe les contentions dans la semaine.
+        </p>
+
+        <h2>Ce que la méthode ne voit pas</h2>
+        <ul>
+            <li>
+                <strong>Qui se connecte.</strong> Le Query Store n'enregistre pas l'appelant. Tous
+                les flux aboutissent à un nœud « Applications » unique. Une photo de
+                <code>sys.dm_exec_sessions</code> donne les logins connectés, mais seulement à
+                l'instant de l'extraction.
+            </li>
+            <li>
+                <strong>Les volumes exacts par table.</strong> Une requête qui lit trois tables
+                attribue son volume entier à chacune. Les flux d'une même requête ne
+                s'additionnent pas.
+            </li>
+            <li>
+                <strong>Les clés étrangères.</strong> Leur vérification apparaît comme une table
+                source d'une écriture, ce qui est exact pour le moteur mais trompeur pour un
+                lecteur métier.
+            </li>
+            <li>
+                <strong>Les tables temporaires et les objets système</strong>, écartés
+                volontairement.
+            </li>
+            <li>
+                <strong>Les réplicas secondaires.</strong> Sur un groupe de disponibilité, le
+                Query Store d'une base secondaire reflète l'activité du primaire, sauf
+                configuration spécifique à partir de SQL Server 2022.
+            </li>
+        </ul>
+        <p>
+            Un intervalle Query Store supérieur à 60 minutes rend aussi la répartition horaire
+            approximative.
+        </p>
+
+        <h2>État de l'outil</h2>
+        <p>
+            J'ai rassemblé cette méthode dans <a href="https://cchopin.github.io/sillage/">Sillage</a> :
+            un script SQL en lecture seule et une page HTML qui dessine la carte, sans serveur ni
+            installation. La chaîne complète a été vérifiée sur des instances de test SQL Server
+            2017, 2019 et 2022. Elle ne l'a pas encore été sur une instance de production à forte
+            volumétrie, ni sur Azure SQL. Le
+            <a href="https://github.com/cchopin/sillage">dépôt</a> détaille ce qui a été testé et
+            ce qui ne l'a pas été.
+        </p>
+        <p>
+            Un point de vigilance avant tout partage : le fichier extrait contient des noms de
+            bases, de tables et de logins, ainsi que des extraits de requêtes qui peuvent inclure
+            des valeurs littérales.
+        </p>
+    </main>
+
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
+</body>
+</html>

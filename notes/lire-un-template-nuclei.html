@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lire un template Nuclei avant de le lancer : le cas React2Shell · Clémence Chopin</title>
+    <meta name="description" content="Ce qu'un template Nuclei de détection envoie réellement aux serveurs, illustré par CVE-2025-55182 (React2Shell).">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="../index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="../projets.html">Projets</a>
+            <a href="../notes.html" aria-current="page">Notes</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="note">
+        <a class="back" href="../notes.html">Toutes les notes</a>
+        <h1>Lire un template Nuclei avant de le lancer : le cas React2Shell</h1>
+        <p class="date">Décembre 2026 · Gestion des vulnérabilités</p>
+
+        <p class="lead">
+            Quand une vulnérabilité critique est publiée, un template Nuclei circule en quelques
+            heures et la tentation est de le lancer aussitôt sur tout le périmètre. Un template
+            reste pourtant un fichier YAML qui décrit des requêtes : dix minutes de lecture
+            suffisent pour savoir ce qu'il fera sur les serveurs.
+        </p>
+
+        <h2>Le contexte</h2>
+        <p>
+            CVE-2025-55182, dite React2Shell, a été divulguée le 3 décembre 2025 avec un score
+            CVSS de 10. Elle touche les React Server Components, donc les applications Next.js qui
+            utilisent l'App Router : une désérialisation non sécurisée dans le protocole Flight
+            permet à une simple requête HTTP, sans authentification, d'exécuter du code sur le
+            serveur.
+        </p>
+        <p>
+            Pour une équipe de sécurité, la première question est concrète : lesquelles de nos
+            applications sont exposées ?
+        </p>
+
+        <h2>Quatre blocs à lire</h2>
+        <p>Un template Nuclei se lit dans cet ordre :</p>
+        <ul>
+            <li><code>info</code> : l'identifiant, la sévérité, les références. C'est là que l'auteur dit ce que le test est censé faire.</li>
+            <li><code>http</code> : la requête envoyée. C'est ce bloc qui dit ce que le test fait réellement.</li>
+            <li><code>matchers</code> : les conditions pour déclarer une cible vulnérable.</li>
+            <li><code>extractors</code> : les informations récupérées dans la réponse, quand il y en a.</li>
+        </ul>
+
+        <h2>Ce que fait le template de détection</h2>
+        <p>
+            Le template le plus repris pour React2Shell est celui d'Assetnote. Sa description est
+            honnête, et la lecture du bloc <code>http</code> le confirme : la requête est un
+            <code>POST</code> portant l'en-tête <code>Next-Action</code>, dont le corps contient
+            la charge d'exploitation complète. Le code injecté exécute une commande sur le
+            serveur :
+        </p>
+<pre><code>execSync('echo $((1337*10001))')</code></pre>
+        <p>
+            Le résultat du calcul est ensuite glissé dans une redirection Next.js, et les
+            <code>matchers</code> vérifient sa présence dans les en-têtes de la réponse :
+        </p>
+<pre><code>matchers:
+  - type: word
+    part: header
+    words:
+      - "/login?a=13371337"
+      - "X-Action-Redirect"
+    condition: and</code></pre>
+
+        <h2>Trois conséquences</h2>
+        <p>
+            <strong>C'est une exploitation, pas une observation.</strong> La commande est
+            inoffensive, mais elle s'exécute bel et bien sur la cible. Le test relève donc du même
+            cadre qu'un test d'intrusion : périmètre autorisé par écrit, équipes d'exploitation
+            prévenues, traces attendues dans les journaux et dans le WAF. Sur un système tiers,
+            c'est un accès frauduleux au sens de l'article 323-1 du Code pénal.
+        </p>
+        <p>
+            <strong>Un résultat positif est fiable.</strong> La valeur 13371337 ne peut pas
+            apparaître par hasard dans un en-tête de redirection, et les deux conditions doivent
+            être réunies. Si le template répond, du code a été exécuté : la correction ne se
+            discute plus.
+        </p>
+        <p>
+            <strong>Un résultat négatif ne prouve rien.</strong> Le test vise la racine du site
+            avec une charge précise. Un WAF qui bloque cette charge, une application servie sous
+            un autre chemin ou un proxy qui réécrit les en-têtes donnent une réponse négative sur
+            un serveur toujours vulnérable. Le scan complète l'inventaire des versions, il ne le
+            remplace pas.
+        </p>
+
+        <h2>Commencer par un test passif</h2>
+        <p>
+            Avant d'envoyer la moindre charge, un template de simple reconnaissance permet de
+            délimiter le périmètre. Les pages rendues par l'App Router contiennent le marqueur
+            <code>__next_f</code>, alors que l'ancien Pages Router, non concerné, laisse
+            <code>__NEXT_DATA__</code> :
+        </p>
+<pre><code>id: nextjs-app-router-detect
+
+info:
+  name: Next.js App Router Detection
+  severity: info
+  tags: tech,nextjs,fingerprint
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "__next_f"
+      - type: status
+        status:
+          - 200</code></pre>
+        <p>
+            Ce test n'envoie qu'un <code>GET</code> ordinaire. Il ne dit pas si l'application est
+            vulnérable, seulement si elle est concernée.
+        </p>
+
+        <h2>L'ordre que je retiens</h2>
+        <ol>
+            <li>Inventorier les applications et leurs versions à partir des dépôts et des dépendances.</li>
+            <li>Confirmer l'exposition avec un test passif.</li>
+            <li>Lancer le test actif sur le seul périmètre autorisé, après lecture du template.</li>
+            <li>Corriger, puis relancer le même test pour vérifier.</li>
+        </ol>
+        <p>
+            La lecture préalable vaut pour tout template, pas seulement pour celui-ci : sous une
+            même étiquette « détection », certains se contentent de lire une bannière de version
+            quand d'autres écrivent un fichier ou exécutent une commande sur la cible.
+        </p>
+
+        <h2>Références</h2>
+        <ul>
+            <li><a href="https://react2shell.com/">react2shell.com</a>, la page de divulgation</li>
+            <li><a href="https://github.com/assetnote/react2shell-scanner">assetnote/react2shell-scanner</a>, le scanner et son template</li>
+            <li><a href="https://docs.projectdiscovery.io/tools/nuclei">Documentation Nuclei</a></li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
+</body>
+</html>
