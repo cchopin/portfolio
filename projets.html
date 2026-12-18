@@ -1,383 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projets - Clémence Chopin</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <title>Projets · Clémence Chopin</title>
+    <meta name="description" content="Projets en administration de bases de données, sécurité défensive et offensive, programmation bas niveau.">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">CC</div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Accueil</a></li>
-                <li><a href="projets.html" class="nav-link active">Projets</a></li>
-                <li><a href="competences.html" class="nav-link">Compétences</a></li>
-                <li><a href="articles.html" class="nav-link">Articles</a></li>
-                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="projets.html" aria-current="page">Projets</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
 
-    <section class="page-header">
-        <div class="container">
+    <main>
+        <div class="page-title">
             <h1>Projets</h1>
-            <p>Réalisations en sécurité offensive, défensive et administration système</p>
+            <p>Une sélection, classée par domaine. Le reste est sur <a href="https://github.com/cchopin">GitHub</a>.</p>
         </div>
-    </section>
 
-    <section class="section">
-        <div class="container">
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">Tous</button>
-                <button class="filter-btn" data-filter="offensive">Offensive security</button>
-                <button class="filter-btn" data-filter="defensive">Defensive security</button>
-                <button class="filter-btn" data-filter="devsecops">DevSecOps</button>
-                <button class="filter-btn" data-filter="education">Éducation</button>
-            </div>
+        <section>
+            <h2>Bases de données</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/sillage/">Sillage</a>
+                        <span class="meta">SQL Server</span>
+                    </div>
+                    <p>Carte des flux de données d'une instance SQL Server, construite à partir du seul Query Store. Une extraction en lecture seule, une page HTML, rien à installer. <a href="https://github.com/cchopin/sillage">Code source</a></p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/octet-par-octet/">Octet par octet</a>
+                        <span class="meta">SQL Server</span>
+                    </div>
+                    <p>Page interactive qui montre aux développeurs pourquoi le choix des types de données compte : pages de 8 Ko, clé int ou GUID, index, mémoire, Unicode, dates et requêtes sargables. <a href="https://github.com/cchopin/octet-par-octet">Code source</a></p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <span>Gestion des moteurs SQL avec Ansible</span>
+                        <span class="meta">Ansible · AWX · dépôt privé</span>
+                    </div>
+                    <p>Automatisation de la gestion des utilisateurs, des permissions et des bases SQL Server : hiérarchie de rôles, intégration LDAP, audit des droits, orchestration AWX.</p>
+                </li>
+            </ul>
+        </section>
 
-            <div class="projects-grid">
-                <!-- Gestion Moteurs SQL avec Ansible -->
-                <div class="project-card" data-category="devsecops">
-                    <div class="project-header">
-                        <h3>Gestion Moteurs SQL avec Ansible</h3>
-                        <div class="project-tags">
-                            <span class="tag">Ansible</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">LDAP</span>
-                            <span class="tag">Automation</span>
-                        </div>
+        <section>
+            <h2>Détection et renseignement</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/threat-reports">Threat Reports</a>
+                        <span class="meta">YARA · Sigma · Suricata</span>
                     </div>
-                    <div class="project-body">
-                        <p>
-                            Automatisation complète de la gestion des utilisateurs, permissions et bases de données
-                            PostgreSQL/MSSQL avec Ansible et intégration LDAP.
-                        </p>
-                        <ul class="project-features">
-                            <li>Hiérarchie de rôles (Reader/Writer/Owner)</li>
-                            <li>Synchronisation LDAP avec ldap2pg</li>
-                            <li>Validation stricte des mots de passe</li>
-                            <li>Scripts d'audit de permissions</li>
-                            <li>Intégration AWX pour orchestration</li>
-                        </ul>
+                    <p>Rapports d'investigation sur des menaces actives : indicateurs de compromission documentés par campagne, TTP et règles de détection issues d'analyses forensiques.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/nginx_attack_parser">Nginx Attack Parser</a>
+                        <span class="meta">Python</span>
                     </div>
-                    <div class="project-footer">
-                        <a href="#" class="btn btn-sm btn-secondary">Privé</a>
-                    </div>
-                </div>
+                    <p>Analyse de journaux Nginx : détection d'injections SQL, de XSS, de traversées de chemin et de force brute, avec réputation des adresses IP via AbuseIPDB et rapport classé par niveau de risque.</p>
+                </li>
+            </ul>
+        </section>
 
-                <!-- Threat Reports -->
-                <div class="project-card" data-category="defensive">
-                    <div class="project-header">
-                        <h3>Threat Reports</h3>
-                        <div class="project-tags">
-                            <span class="tag">Threat Intel</span>
-                            <span class="tag">YARA</span>
-                            <span class="tag">Sigma</span>
-                            <span class="tag">Suricata</span>
-                        </div>
+        <section>
+            <h2>Sécurité offensive</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/Enum2Root/">Enum2Root</a>
+                        <span class="meta">HTML · hors ligne</span>
                     </div>
-                    <div class="project-body">
-                        <p>
-                            Rapports d'investigation sur des menaces actives : IOCs, TTPs et règles
-                            de détection produites à partir d'analyses forensiques.
-                        </p>
-                        <ul class="project-features">
-                            <li>Règles YARA, Sigma et Suricata</li>
-                            <li>IOCs documentés par campagne</li>
-                            <li>Investigations sur des menaces réelles</li>
-                        </ul>
+                    <p>Carte interactive de méthodologie de test d'intrusion, en un seul fichier. On indique la cible et les accès obtenus, elle met en évidence les actions possibles. <a href="https://github.com/cchopin/Enum2Root">Code source</a></p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/linkedin-recon">linkedin-recon</a>
+                        <span class="meta">Python · OSINT</span>
                     </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/threat-reports" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
+                    <p>Reconnaissance pour tests d'intrusion autorisés : reconstitue l'organigramme d'une entreprise (noms, fonctions, format d'adresse) à partir de sources publiques pour mesurer son exposition.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/PromptLab">PromptLab</a>
+                        <span class="meta">Python · Flask</span>
                     </div>
-                </div>
+                    <p>Atelier local de red teaming par injection de prompt sur des LLM : bibliothèque de charges, campagnes, chaînes d'attaque, notation par objectif et comparaison de deux cibles.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/nim-pentest-agent">Nim Pentest Agent</a>
+                        <span class="meta">Nim · LLM local</span>
+                    </div>
+                    <p>Agent de test d'intrusion à visée pédagogique : reconnaissance réseau, énumération de services et exploitation de vulnérabilités web pilotées par un LLM local.</p>
+                </li>
+            </ul>
+        </section>
 
-                <!-- Nginx Attack Parser -->
-                <div class="project-card" data-category="defensive">
-                    <div class="project-header">
-                        <h3>Nginx Attack Parser</h3>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">SIEM</span>
-                            <span class="tag">Threat Detection</span>
-                        </div>
+        <section>
+            <h2>Bas niveau et pédagogie</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/segfault-club/">segfault-club</a>
+                        <span class="meta">C · Reverse</span>
                     </div>
-                    <div class="project-body">
-                        <p>
-                            Analyseur de logs Nginx pour la détection de menaces avec
-                            intégration AbuseIPDB pour l'analyse de réputation d'IP.
-                        </p>
-                        <ul class="project-features">
-                            <li>Détection de SQL Injection, XSS, Path Traversal</li>
-                            <li>Identification de brute-force et bots malveillants</li>
-                            <li>Système de cache IP (30 jours)</li>
-                            <li>Rapports avec classification de risque</li>
-                        </ul>
+                    <p>Cours de C en 33 leçons où chaque notion est vérifiée dans le code machine qu'elle produit, avec correction automatique des exercices. <a href="https://github.com/cchopin/segfault-club">Code source</a></p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/computing-101-fr">Traductions pwn.college</a>
+                        <span class="meta">Traduction</span>
                     </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/nginx-attack-parser" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
+                    <p>Traduction française de quatre dojos pwn.college : Computing 101, Linux Luminarium, Fundamentals et Program Security.</p>
+                </li>
+            </ul>
+        </section>
 
-                <!-- ASM Keylogger -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>Keylogger x86_64 en Assembleur</h3>
-                        <div class="project-tags">
-                            <span class="tag">Assembly</span>
-                            <span class="tag">NASM</span>
-                            <span class="tag">Linux</span>
-                        </div>
+        <section>
+            <h2>Outils</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://carnet.tely.info/">Carnet</a>
+                        <span class="meta">Rust</span>
                     </div>
-                    <div class="project-body">
-                        <p>
-                            Keylogger éducatif écrit intégralement en assembleur NASM x86_64.
-                            Zéro dépendance, uniquement des syscalls directs.
-                        </p>
-                        <ul class="project-features">
-                            <li>Support multi-claviers QWERTY/AZERTY</li>
-                            <li>Chiffrement XOR, exfiltration réseau</li>
-                            <li>Techniques anti-détection</li>
-                        </ul>
-                        <div class="warning-box">Usage éducatif uniquement, VM isolée requise</div>
+                    <p>Application de notes Markdown qui restent de simples fichiers sur le disque, synchronisés par un dépôt Git personnel. Chiffrement optionnel, détection de secrets, partage par lien. macOS et Windows. <a href="https://github.com/cchopin/calepin">Code source</a></p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://incendie.tely.info/">Incendie Monitor</a>
+                        <span class="meta">FastAPI · Leaflet</span>
                     </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/asm-keylogger-x86_64" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
+                    <p>Tableau de bord en temps réel des feux de forêt en France : détections satellites FIRMS et EFFIS, risque météo sur grille de 25 km, qualité de l'air. <a href="https://github.com/cchopin/incendie-monitor">Code source</a></p>
+                </li>
+            </ul>
+        </section>
+    </main>
 
-                <!-- Nim Pentest Agent -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>Nim Pentest Agent</h3>
-                        <div class="project-tags">
-                            <span class="tag">Nim</span>
-                            <span class="tag">LLM</span>
-                            <span class="tag">Automation</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Agent autonome de pentest combinant Nim et un LLM local. Automatise
-                            la reconnaissance réseau, l'énumération de services et l'exploitation
-                            de vulnérabilités web.
-                        </p>
-                        <ul class="project-features">
-                            <li>Reconnaissance et énumération automatisées</li>
-                            <li>Exploitation guidée par LLM local</li>
-                            <li>Pipeline offensif bout en bout</li>
-                        </ul>
-                        <div class="warning-box">Usage éducatif uniquement, VM isolée requise</div>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/nim-pentest-agent" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- NimRAT Educational -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>NimRAT Educational Framework</h3>
-                        <div class="project-tags">
-                            <span class="tag">Nim</span>
-                            <span class="tag">Malware Analysis</span>
-                            <span class="tag">Red Team</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Framework éducatif pour comprendre les techniques de malware et mieux s'en protéger.
-                            Strictement destiné à l'apprentissage et à la recherche en sécurité.
-                        </p>
-                        <ul class="project-features">
-                            <li>Module 1 : Reconnaissance système</li>
-                            <li>Module 2 : Techniques de persistence (Registre, Hosts)</li>
-                            <li>Module 3 : Évasion (Anti-VM, Anti-Debug)</li>
-                            <li>Module 4 : Command & Control (C2 Server)</li>
-                            <li>Module 5 : DLL & Shellcode Injection</li>
-                        </ul>
-                        <div class="warning-box">Usage éducatif uniquement, VM isolée requise</div>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/nimrat-educational" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- CVE Arsenal Lab -->
-                <div class="project-card" data-category="offensive">
-                    <div class="project-header">
-                        <h3>CVE Arsenal Lab</h3>
-                        <div class="project-tags">
-                            <span class="tag">CVE</span>
-                            <span class="tag">Exploits</span>
-                            <span class="tag">Research</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Laboratoire de recherche et d'exploitation de CVEs pour l'apprentissage
-                            et le testing de vulnérabilités connues.
-                        </p>
-                        <ul class="project-features">
-                            <li>Collection de CVEs documentées</li>
-                            <li>Environnements de test isolés</li>
-                            <li>Proof of Concepts (PoCs)</li>
-                            <li>Méthodologie d'exploitation</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/CVE-Arsenal-Lab" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Formation Jedha -->
-                <div class="project-card" data-category="education defensive offensive">
-                    <div class="project-header">
-                        <h3>Formation cybersécurité Jedha</h3>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Flask</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">OSINT</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Formation intensive en cybersécurité full stack, projets pratiques
-                            sur les aspects offensifs et défensifs.
-                        </p>
-                        <ul class="project-features">
-                            <li>Threat Intelligence : OpenCTI, MITRE ATT&CK</li>
-                            <li>Web Security : SQL Injection, XSS, CSRF</li>
-                            <li>Email Security : SPF/DKIM/DMARC, Gophish</li>
-                            <li>Serveur HTTP custom en Python</li>
-                            <li>Analyseur de logs de sécurité web</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/jedha" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Flipper Zero Evil Portal -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>Flipper Zero Evil Portal</h3>
-                        <div class="project-tags">
-                            <span class="tag">ESP32</span>
-                            <span class="tag">WiFi</span>
-                            <span class="tag">Social Engineering</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Point d'accès WiFi captif utilisant Flipper Zero et ESP32 pour
-                            démonstrations de phishing et sensibilisation.
-                        </p>
-                        <ul class="project-features">
-                            <li>Portails captifs personnalisés</li>
-                            <li>Capture de credentials (environnement contrôlé)</li>
-                            <li>Logs stockés sur carte SD</li>
-                            <li>Multiples templates</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/flipper-zero-evil-portal" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- 100 Red Team Projects -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>100 Red Team Projects</h3>
-                        <div class="project-tags">
-                            <span class="tag">Red Team</span>
-                            <span class="tag">Pentest</span>
-                            <span class="tag">Collection</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Collection de 100 projets Red Team organisés par difficulté : networking,
-                            cryptographie, reverse engineering, post-exploitation.
-                        </p>
-                        <ul class="project-features">
-                            <li>Niveau 1 : TCP/UDP servers, Caesar Cipher</li>
-                            <li>Niveau 2 : Port scanners, Web brute-forcers</li>
-                            <li>Niveau 3 : Payloads, Botnets, Ransomware</li>
-                            <li>Niveau 4 : Packet analysis, Firewalls</li>
-                            <li>Niveau 5 : Code injection, Cryptography</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/100-redteam-projects" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Nim Educational -->
-                <div class="project-card" data-category="education">
-                    <div class="project-header">
-                        <h3>Nim Educational</h3>
-                        <div class="project-tags">
-                            <span class="tag">Nim</span>
-                            <span class="tag">Learning</span>
-                            <span class="tag">Programming</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Parcours d'apprentissage progressif du langage Nim, de la syntaxe de base
-                            aux applications de sécurité.
-                        </p>
-                        <ul class="project-features">
-                            <li>9 séries d'exercices progressifs</li>
-                            <li>Bases : variables, types, structures de contrôle</li>
-                            <li>Avancé : fichiers, SQLite, arguments CLI</li>
-                            <li>Projets de synthèse pratiques</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/nim-educational" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-
-                <!-- Port Scanner -->
-                <div class="project-card" data-category="offensive education">
-                    <div class="project-header">
-                        <h3>Port Scanner Bash</h3>
-                        <div class="project-tags">
-                            <span class="tag">Bash</span>
-                            <span class="tag">Network</span>
-                            <span class="tag">Reconnaissance</span>
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <p>
-                            Scanner de ports TCP écrit en Bash natif, sans dépendances externes.
-                        </p>
-                        <ul class="project-features">
-                            <li>Scan des ports communs (top 10)</li>
-                            <li>Scan de port spécifique</li>
-                            <li>Identification de services</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/cchopin/cyberini" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Clémence Chopin</p>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
 </body>
 </html>

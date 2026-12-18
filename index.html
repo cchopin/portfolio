@@ -1,116 +1,156 @@
 <!doctype html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Clémence Chopin - DBA &amp; Security Operations</title>
-        <link rel="stylesheet" href="css/style.css?v=2" />
-        <link rel="icon" href="favicon.ico" type="image/x-icon">
-    </head>
-    <body>
-        <nav class="navbar">
-            <div class="nav-container">
-                <div class="nav-logo">CC</div>
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link active">Accueil</a></li>
-                    <li><a href="projets.html" class="nav-link">Projets</a></li>
-                    <li><a href="competences.html" class="nav-link">Compétences</a></li>
-                    <li><a href="articles.html" class="nav-link">Articles</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clémence Chopin · DBA senior, sécurité opérationnelle</title>
+    <meta name="description" content="DBA senior SQL Server, avec une pratique quotidienne de la sécurité opérationnelle. Projets et contact.">
+    <meta property="og:title" content="Clémence Chopin · DBA senior, sécurité opérationnelle">
+    <meta property="og:description" content="SQL Server, gestion des vulnérabilités, renseignement sur la menace.">
+    <meta property="og:url" content="https://tely.info/">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="projets.html">Projets</a>
+            <a href="#contact">Contact</a>
         </nav>
+    </header>
 
-        <section id="home" class="hero-section">
-            <div class="hero-content">
-                <p class="hero-eyebrow">Database Administrator · Security Operations</p>
-                <h1 class="hero-name">Clémence Chopin</h1>
-                <p class="hero-bio">
-                    DBA senior (MSSQL · PostgreSQL) avec une pratique quotidienne de la sécurité
-                    opérationnelle : gestion de la surface d'attaque avec Qualys, analyse de menaces
-                    sur OpenCTI, veille CVE automatisée via n8n. Formation Cybersécurité Full Stack
-                    en cours (Jedha).
-                </p>
-                <div class="hero-stack">
-                    <span>MSSQL</span>
-                    <span>PostgreSQL</span>
-                    <span>Ansible</span>
-                    <span>Qualys</span>
-                    <span>OpenCTI</span>
-                    <span>Cloudflare</span>
-                    <span>n8n</span>
-                    <span>Nuclei</span>
-                    <span>Nim</span>
-                </div>
-                <div class="hero-actions">
-                    <a href="projets.html" class="btn btn-primary">Projets</a>
-                    <a href="articles.html" class="btn btn-secondary">Articles</a>
-                    <a href="https://github.com/cchopin" target="_blank" class="btn btn-secondary">GitHub</a>
-                </div>
-            </div>
-        </section>
+    <main>
+        <div class="intro">
+            <h1>Clémence Chopin</h1>
+            <p class="role">DBA senior · Sécurité opérationnelle</p>
+            <p class="lead">
+                J'administre des bases SQL Server en production : performance,
+                haute disponibilité, automatisation. J'y associe une pratique quotidienne de la
+                sécurité opérationnelle, de la gestion des vulnérabilités au renseignement sur
+                la menace.
+            </p>
+            <ul class="links">
+                <li><a href="https://github.com/cchopin">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/clemence-chopin/">LinkedIn</a></li>
+            </ul>
+        </div>
 
-        <section id="formation" class="section">
-            <div class="container">
-                <h2 class="section-title">Formation & certifications</h2>
-
-                <div class="certifications-list">
-                    <div class="cert-row">
-                        <div class="cert-name">
-                            Administrateur d'Infrastructure Sécurisée (AIS)
-                            <span class="rncp-tag">RNCP niveau 6</span>
-                        </div>
-                        <div class="cert-meta">
-                            <span class="cert-issuer-inline">Jedha Bootcamp</span>
-                            <span class="cert-date-inline">Août 2026</span>
-                        </div>
-                    </div>
-                    <div class="cert-row">
-                        <div class="cert-name">
-                            Tests d'Intrusion (Pentesting)
-                            <span class="rncp-tag">RS 7394</span>
-                        </div>
-                        <div class="cert-meta">
-                            <span class="cert-issuer-inline">M2I Formation</span>
-                            <span class="cert-date-inline">Juin 2025</span>
-                            <span class="cert-id-inline">2506CLECHO786</span>
-                        </div>
-                    </div>
-                    <div class="cert-row">
-                        <div class="cert-name">Cyber Security 101</div>
-                        <div class="cert-meta">
-                            <span class="cert-issuer-inline">TryHackMe</span>
-                            <span class="cert-date-inline">Avril 2025</span>
-                            <span class="cert-id-inline">THM-UQA4NLRQOF</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section section-dark">
-            <div class="container">
-                <h2 class="section-title">Contact</h2>
-                <div class="contact-content">
+        <section>
+            <h2>Domaines</h2>
+            <div class="domains">
+                <div>
+                    <h3>Bases de données</h3>
                     <p>
-                        Disponible pour des opportunités en administration de bases de données,
-                        sécurité opérationnelle ou conseil.
+                        SQL Server. Analyse de plans d'exécution et optimisation de requêtes,
+                        stratégie d'index, Always On, sauvegardes et PRA, gestion des droits.
+                        Automatisation avec Ansible et AWX.
                     </p>
-                    <div class="social-links">
-                        <a href="https://github.com/cchopin" target="_blank" class="social-link-text">GitHub</a>
-                        <a href="https://www.linkedin.com/in/clemence-chopin/" target="_blank" class="social-link-text">LinkedIn</a>
-                        <a href="https://medium.com/@telynor_51425" target="_blank" class="social-link-text">Medium</a>
-                    </div>
+                </div>
+                <div>
+                    <h3>Sécurité opérationnelle</h3>
+                    <p>
+                        Gestion de la surface d'attaque avec Qualys, qualification et suivi des
+                        CVE. Renseignement sur la menace avec OpenCTI et MITRE ATT&amp;CK. Règles
+                        de détection YARA, Sigma et Suricata. Veille automatisée avec n8n,
+                        filtrage Cloudflare.
+                    </p>
+                </div>
+                <div>
+                    <h3>Sécurité offensive</h3>
+                    <p>
+                        Tests d'intrusion web et réseau, red teaming de systèmes d'IA, développement d'outils en Python, Nim et
+                        Rust, bases de reverse et d'assembleur x86-64. Cette pratique sert
+                        d'abord à mieux défendre.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <footer class="footer">
-            <div class="container">
-                <p>&copy; 2025 Clémence Chopin</p>
-            </div>
-        </footer>
+        <section>
+            <h2>Projets</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/sillage/">Sillage</a>
+                        <span class="meta">SQL Server</span>
+                    </div>
+                    <p>Carte des flux de données d'une instance SQL Server, construite à partir du seul Query Store. Une extraction en lecture seule, une page HTML, rien à installer.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/octet-par-octet/">Octet par octet</a>
+                        <span class="meta">SQL Server</span>
+                    </div>
+                    <p>Page interactive qui montre aux développeurs pourquoi le choix des types de données compte : pages de 8 Ko, clés, index, mémoire, requêtes sargables.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://github.com/cchopin/threat-reports">Threat Reports</a>
+                        <span class="meta">YARA · Sigma · Suricata</span>
+                    </div>
+                    <p>Rapports d'investigation sur des menaces actives : indicateurs de compromission, TTP et règles de détection issues d'analyses forensiques.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/Enum2Root/">Enum2Root</a>
+                        <span class="meta">Pentest</span>
+                    </div>
+                    <p>Carte interactive de méthodologie de test d'intrusion, en un seul fichier utilisable hors ligne. Elle indique les actions possibles selon les accès déjà obtenus.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://cchopin.github.io/segfault-club/">segfault-club</a>
+                        <span class="meta">C · Reverse</span>
+                    </div>
+                    <p>Cours de C en 33 leçons où chaque notion est vérifiée dans le code machine qu'elle produit, avec correction automatique des exercices.</p>
+                </li>
+                <li>
+                    <div class="entry-head">
+                        <a href="https://carnet.tely.info/">Carnet</a>
+                        <span class="meta">Rust</span>
+                    </div>
+                    <p>Application de notes Markdown qui restent de simples fichiers sur le disque, synchronisés par un dépôt Git personnel. Chiffrement optionnel et détection de secrets.</p>
+                </li>
+            </ul>
+            <p class="more"><a href="projets.html">Tous les projets</a></p>
+        </section>
 
-        <script src="js/main.js"></script>
-    </body>
+        <section>
+            <h2>Formation et certifications</h2>
+            <ul class="entries">
+                <li>
+                    <div class="entry-head"><span>HTB Certified Offensive AI Expert (COAE)</span><span class="meta">2026</span></div>
+                    <p>Hack The Box · red teaming de systèmes d'IA</p>
+                </li>
+                <li>
+                    <div class="entry-head"><span>Administrateur d'infrastructures sécurisées</span><span class="meta">2026</span></div>
+                    <p>Titre professionnel de niveau 6 · Ministère du Travail, préparé chez Jedha</p>
+                </li>
+                <li>
+                    <div class="entry-head"><span>Junior Penetration Tester (PT1)</span><span class="meta">2026</span></div>
+                    <p>TryHackMe</p>
+                </li>
+                <li>
+                    <div class="entry-head"><span>Tests d'intrusion</span><span class="meta">2025</span></div>
+                    <p>Certification RS 7394 · M2I Formation</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>
+                Pour échanger sur l'administration de bases de données ou la sécurité
+                opérationnelle, le plus simple est de passer par
+                <a href="https://www.linkedin.com/in/clemence-chopin/">LinkedIn</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
+</body>
 </html>
