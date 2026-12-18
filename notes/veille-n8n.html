@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une veille de vulnérabilités automatisée avec n8n · Clémence Chopin</title>
+    <meta name="description" content="Automatiser la veille de sécurité avec n8n : avis du CERT-FR et suivi des changements d'exposition vus par Shodan.">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="../index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="../projets.html">Projets</a>
+            <a href="../notes.html" aria-current="page">Notes</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="note">
+        <a class="back" href="../notes.html">Toutes les notes</a>
+        <h1>Une veille de vulnérabilités automatisée avec n8n</h1>
+        <p class="date">Décembre 2026 · Veille</p>
+
+        <p class="lead">
+            Une veille manuelle tient tant que quelqu'un a le temps de la faire. Les jours chargés,
+            qui sont souvent ceux où une alerte tombe, elle saute. J'ai confié la collecte à des
+            workflows n8n pour ne garder que la partie qui demande un jugement.
+        </p>
+
+        <h2>Deux sources, deux questions</h2>
+        <p>
+            <strong>Les publications du CERT-FR</strong> répondent à la question « qu'est-ce qui
+            vient d'être publié ? ». Les avis et les alertes sont diffusés sous forme de flux,
+            faciles à relever à intervalle régulier.
+        </p>
+        <p>
+            <strong>Shodan</strong> répond à une autre question : « qu'est-ce qui a changé dans ce
+            que nous exposons ? ». Ce qui compte ici n'est pas l'état, connu, mais la différence
+            avec le relevé précédent : un port qui s'ouvre, un service qui change de version, un
+            certificat remplacé.
+        </p>
+
+        <h2>La forme d'un workflow</h2>
+        <ol>
+            <li><strong>Collecte planifiée</strong> de la source.</li>
+            <li><strong>Dédoublonnage</strong> : un avis mis à jour ou un relevé identique ne doit pas redéclencher une alerte.</li>
+            <li><strong>Filtrage</strong> : ne garder que ce qui concerne des produits réellement utilisés ou des adresses réellement détenues.</li>
+            <li><strong>Notification</strong> courte, avec le lien vers la source.</li>
+        </ol>
+        <p>
+            L'étape de filtrage décide de tout. Un workflow qui relaie chaque avis reproduit le
+            problème de départ : un flux que personne ne lit. Il vaut mieux une alerte par semaine
+            qui demande une action qu'une dizaine par jour que l'on apprend à ignorer.
+        </p>
+
+        <h2>Pourquoi surveiller les changements d'exposition</h2>
+        <p>
+            Une règle de pare-feu modifiée pour un test, un service démarré par une mise à jour,
+            une interface d'administration publiée par erreur : ces changements ne passent pas
+            toujours par un processus qui prévient l'équipe sécurité. Les voir de l'extérieur,
+            comme les verrait un attaquant, rattrape ce que les processus internes laissent
+            passer.
+        </p>
+
+        <h2>Les limites</h2>
+        <ul>
+            <li>Shodan ne parcourt pas Internet en continu. Un changement peut mettre plusieurs jours à apparaître : c'est un filet de sécurité, pas une supervision en temps réel.</li>
+            <li>Le CERT-FR ne couvre pas tous les produits. La veille des éditeurs reste nécessaire pour les logiciels moins répandus.</li>
+            <li>Un workflow tombe en panne en silence : une source qui change de format ne produit plus rien, et l'absence d'alerte ressemble à une semaine calme. Il faut surveiller le workflow lui-même.</li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualys : l'inventaire et les tags avant les scans · Clémence Chopin</title>
+    <meta name="description" content="Gestion des vulnérabilités avec Qualys : croiser Active Directory et VMware pour fiabiliser l'inventaire, qualifier les actifs par tags, automatiser le patching.">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<div class="wrap">
+    <header class="site-header">
+        <a class="site-name" href="../index.html">Clémence Chopin</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a href="../projets.html">Projets</a>
+            <a href="../notes.html" aria-current="page">Notes</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="note">
+        <a class="back" href="../notes.html">Toutes les notes</a>
+        <h1>Qualys : l'inventaire et les tags avant les scans</h1>
+        <p class="date">Décembre 2026 · Gestion des vulnérabilités</p>
+
+        <p class="lead">
+            Un scanner de vulnérabilités produit très vite une liste de plusieurs milliers de
+            lignes. Cette liste ne dit pas par où commencer. Ce qui la rend exploitable se joue
+            avant le scan : savoir quels actifs existent, et ce que chacun représente.
+        </p>
+
+        <h2>L'inventaire d'abord</h2>
+        <p>
+            Une vulnérabilité n'a de sens que rapportée à un actif. Tant que l'inventaire est
+            incomplet, les chiffres du scanner décrivent le périmètre connu, pas le périmètre
+            réel, et les machines oubliées sont justement celles que personne ne corrige. Sur
+            Qualys, j'ai donc commencé par la gestion des actifs : chaque machine doit apparaître
+            une fois, avec un état connu.
+        </p>
+
+        <h2>Croiser les sources pour trouver les trous</h2>
+        <p>
+            Aucun outil ne connaît seul tout le parc. Qualys ne voit que ce qu'il scanne ou ce
+            qui porte son agent : il ne peut pas signaler une machine dont il ignore l'existence.
+            Pour identifier les actifs au plus juste, j'ai croisé son inventaire avec deux
+            référentiels qui existent indépendamment de lui :
+        </p>
+        <ul>
+            <li><strong>Active Directory</strong>, qui connaît les machines jointes au domaine ;</li>
+            <li><strong>VMware</strong>, qui connaît les machines virtuelles réellement déployées.</li>
+        </ul>
+        <p>
+            L'intérêt est dans les écarts, et chacun se lit différemment :
+        </p>
+        <ul>
+            <li>une machine virtuelle présente dans VMware mais absente de Qualys n'est pas couverte : c'est le trou dans la raquette à combler en priorité ;</li>
+            <li>une machine présente dans VMware mais absente d'Active Directory vit hors domaine, donc hors des stratégies qui s'y appliquent ;</li>
+            <li>un compte d'ordinateur Active Directory sans machine correspondante est un objet obsolète à nettoyer.</li>
+        </ul>
+        <p>
+            Le croisement sert aussi à dédoublonner : une même machine peut apparaître sous
+            plusieurs noms ou plusieurs adresses selon la source, et les rapprocher évite de
+            compter deux fois le même actif.
+        </p>
+
+        <h2>Des tags qui portent une décision</h2>
+        <p>
+            Un tag utile répond à une question que l'on se pose au moment de corriger :
+        </p>
+        <ul>
+            <li>l'environnement : production ou non ;</li>
+            <li>l'exposition : accessible depuis Internet ou seulement en interne ;</li>
+            <li>le rôle : poste de travail, serveur applicatif, base de données ;</li>
+            <li>le responsable : l'équipe qui peut agir.</li>
+        </ul>
+        <p>
+            Une même faille n'a pas la même urgence sur un serveur exposé en production et sur une
+            machine de test isolée. Le score de sévérité ne le sait pas, les tags si. Autant que
+            possible, ils sont attribués par des règles plutôt qu'à la main : un tag posé
+            manuellement est juste le jour où on le pose, puis il vieillit.
+        </p>
+
+        <h2>Le patching automatisé repose sur les tags</h2>
+        <p>
+            Une fois les actifs qualifiés, le patching peut être automatisé par population plutôt
+            que machine par machine. Le principe est de procéder par vagues : les environnements
+            hors production d'abord, la production ensuite, une fois le correctif éprouvé.
+        </p>
+        <p>
+            Tout ne se prête pas à l'automatisation complète. Un serveur de base de données en
+            haute disponibilité impose un ordre de bascule entre les nœuds et une vérification
+            après redémarrage. Le tag sert alors à exclure ces machines du traitement automatique
+            et à les planifier dans une fenêtre maîtrisée.
+        </p>
+
+        <h2>Les limites</h2>
+        <ul>
+            <li>Un actif sans tag échappe à toutes les règles. Le nombre d'actifs non qualifiés est un indicateur à suivre au même titre que le nombre de vulnérabilités.</li>
+            <li>Le patching automatique corrige ce qui a un correctif. Les défauts de configuration et les produits en fin de support restent un travail manuel.</li>
+            <li>Un correctif installé n'est pas une vulnérabilité fermée : seul le scan suivant le confirme.</li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">Clémence Chopin · 2026</footer>
+</div>
+</body>
+</html>
