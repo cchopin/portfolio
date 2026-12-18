@@ -8,7 +8,6 @@ Site statique sans dépendance ni étape de build : deux pages HTML et une feuil
 index.html      Présentation, domaines, sélection de projets, formation, contact
 projets.html    Liste des projets par domaine
 css/site.css    Styles (thème clair et sombre selon le système)
-articles/       Anciens articles en Markdown, non publiés sur le site
 ```
 
 Aperçu local :
